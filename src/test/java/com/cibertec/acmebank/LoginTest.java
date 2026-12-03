@@ -4,9 +4,11 @@ package com.cibertec.acmebank;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-
+import org.openqa.selenium.By;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.time.Duration;
 import java.nio.file.Path;
 
@@ -47,5 +49,17 @@ public class LoginTest {
         if (driver != null) {
             driver.quit();
         }
+    }
+
+    @Test
+    void escenario1_loginExitoso() {
+
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+
+        assertEquals("Bienvenido, admin", mensaje);
     }
 }
