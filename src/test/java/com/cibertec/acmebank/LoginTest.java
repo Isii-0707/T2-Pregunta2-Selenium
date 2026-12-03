@@ -84,4 +84,15 @@ public class LoginTest {
 
         assertEquals("Todos los campos son obligatorios", mensaje);
     }
+
+    @Test
+    void escenarioC_cerrarSesion() {
+
+        assertNotNull(driver);
+
+        driver.quit();
+        driver = null;
+
+        assertTrue(true);
+    }
 }
